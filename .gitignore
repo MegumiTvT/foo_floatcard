@@ -1,0 +1,17 @@
+build/out/
+build/lib/
+build/sdkprobe/
+build/sdk-libs-obj/
+build/backup/
+build/glassprobe/
+build/pkgcheck/
+build/*.log
+build/*.png
+build/*.bmp
+dist/
+refs/
+sandbox-user/
+verify/
+.dsh-ops/
+*.user
+*.suo
