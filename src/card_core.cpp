@@ -1316,11 +1316,22 @@ LRESULT CALLBACK wnd_proc(HWND hwnd, UINT msg, WPARAM wp, LPARAM lp) {
         g_drag_armed = false;
         return 0;
     }
-    case WM_LBUTTONDBLCLK:
-        // Double click opens the settings page instead of dragging.
+    case WM_LBUTTONDBLCLK: {
+        const Renderer::Layout L = layout_now(hwnd);
+        const float s = dip_scale(hwnd);
+        const float x = (float)(int)(short)LOWORD(lp) * s;
+        const float y = (float)(int)(short)HIWORD(lp) * s;
+        if (g_dock != DS_FULL || hit_cover(L, x, y)) {
+            logf("[ui] cover double click -> NeoESLyric fullscreen lyrics");
+            neo_lyrics::ensure_fullscreen();
+            return 0;
+        }
+        if (which_button(L, x, y) >= 0 || hit_bar(L, x, y)) return 0;
+        // Double click on empty glass opens the settings page instead of dragging.
         logf("[ui] double click -> preferences");
         fb2k::inMainThread([] { fc::open_prefs_page(); });
         return 0;
+    }
     case WM_LBUTTONUP: {
         const Renderer::Layout L = layout_now(hwnd);
         const float s = dip_scale(hwnd);
